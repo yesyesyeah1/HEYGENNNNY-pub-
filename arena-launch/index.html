@@ -42,7 +42,7 @@
         z-index: 0;
       }
 
-      /* ---- intro: pulsating theme colors from the clips ---- */
+      /* ---- intro: pulsating theme colors, breathing on the beat ---- */
       #pulse {
         position: absolute;
         inset: 0;
@@ -75,6 +75,16 @@
         background: radial-gradient(circle, rgba(173, 189, 235, 0.5) 0%, rgba(173, 189, 235, 0) 70%);
       }
 
+      /* soft glow breathing behind the footage, one beat per half-cycle */
+      #beat-glow {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: radial-gradient(circle at 50% 50%, rgba(141, 162, 224, 0) 52%, rgba(141, 162, 224, 0.4) 100%);
+        opacity: 0.25;
+        will-change: opacity;
+      }
+
       /* ---- videos (1080x807, letter-fit on the square canvas) ---- */
       video {
         position: absolute;
@@ -94,7 +104,7 @@
         box-shadow: inset 0 0 70px 42px #fbfcfe;
       }
 
-      /* ---- halftone dither dissolve (accelerating) ---- */
+      /* ---- halftone dither dissolve (accelerating into the first kick) ---- */
       #dither-cover {
         position: absolute;
         inset: 0;
@@ -183,52 +193,62 @@
     >
       <div id="bg" class="clip" data-start="0" data-duration="22" data-track-index="0"></div>
 
-      <div id="pulse" class="clip" data-start="0" data-duration="3.2" data-track-index="1">
+      <div id="pulse" class="clip" data-start="0" data-duration="3.1" data-track-index="1">
         <div class="blob" id="blob-a"></div>
         <div class="blob" id="blob-b"></div>
         <div class="blob" id="blob-c"></div>
       </div>
 
-      <!-- act 2: caterpillar plays under the dither reveal -->
-      <video id="vid-cat" src="assets/video/caterpillar.mp4" data-start="5.4" data-duration="7" data-media-start="0" data-track-index="3" muted playsinline></video>
+      <div id="beat-glow" class="clip" data-start="6.4" data-duration="10.583" data-track-index="2"></div>
 
-      <!-- act 3: accelerating flash mix between the two clips -->
-      <video id="f1" src="assets/video/butterfly.mp4" data-start="12.4" data-duration="0.9" data-media-start="2" data-track-index="3" muted playsinline></video>
-      <video id="f2" src="assets/video/caterpillar.mp4" data-start="13.3" data-duration="0.8" data-media-start="6.4" data-track-index="3" muted playsinline></video>
-      <video id="f3" src="assets/video/butterfly.mp4" data-start="14.1" data-duration="0.7" data-media-start="3" data-track-index="3" muted playsinline></video>
-      <video id="f4" src="assets/video/caterpillar.mp4" data-start="14.8" data-duration="0.6" data-media-start="7.2" data-track-index="3" muted playsinline></video>
-      <video id="f5" src="assets/video/butterfly.mp4" data-start="15.4" data-duration="0.5" data-media-start="3.8" data-track-index="3" muted playsinline></video>
-      <video id="f6" src="assets/video/caterpillar.mp4" data-start="15.9" data-duration="0.4" data-media-start="2" data-track-index="3" muted playsinline></video>
-      <video id="f7" src="assets/video/butterfly.mp4" data-start="16.3" data-duration="0.35" data-media-start="4.4" data-track-index="3" muted playsinline></video>
-      <video id="f8" src="assets/video/caterpillar.mp4" data-start="16.65" data-duration="0.3" data-media-start="3" data-track-index="3" muted playsinline></video>
-      <video id="f9" src="assets/video/butterfly.mp4" data-start="16.95" data-duration="0.25" data-media-start="5" data-track-index="3" muted playsinline></video>
-      <video id="f10" src="assets/video/caterpillar.mp4" data-start="17.2" data-duration="0.2" data-media-start="4" data-track-index="3" muted playsinline></video>
-      <video id="f11" src="assets/video/butterfly.mp4" data-start="17.4" data-duration="0.2" data-media-start="5.6" data-track-index="3" muted playsinline></video>
+      <!-- act 2: caterpillar revealed by the dither, fully in on the kick at 7.693 -->
+      <video id="vid-cat" src="assets/video/caterpillar.mp4" data-start="6.4" data-duration="5.938" data-media-start="0" data-track-index="3" muted playsinline></video>
 
-      <div id="vid-feather" class="clip" data-start="5.4" data-duration="12.2" data-track-index="4"></div>
+      <!-- act 3: flash mix on the beat grid — 2, 1.5, 1, 1, 0.75, 0.5, 0.5, 0.25, 0.25, 0.25 beats,
+           landing exactly on the kick at 16.983 (audio 27.98s) -->
+      <video id="f1" src="assets/video/butterfly.mp4" data-start="12.338" data-duration="1.161" data-media-start="2" data-track-index="3" muted playsinline></video>
+      <video id="f2" src="assets/video/caterpillar.mp4" data-start="13.499" data-duration="0.871" data-media-start="5.94" data-track-index="3" muted playsinline></video>
+      <video id="f3" src="assets/video/butterfly.mp4" data-start="14.37" data-duration="0.581" data-media-start="3.16" data-track-index="3" muted playsinline></video>
+      <video id="f4" src="assets/video/caterpillar.mp4" data-start="14.951" data-duration="0.581" data-media-start="6.81" data-track-index="3" muted playsinline></video>
+      <video id="f5" src="assets/video/butterfly.mp4" data-start="15.532" data-duration="0.435" data-media-start="3.74" data-track-index="3" muted playsinline></video>
+      <video id="f6" src="assets/video/caterpillar.mp4" data-start="15.967" data-duration="0.29" data-media-start="7.39" data-track-index="3" muted playsinline></video>
+      <video id="f7" src="assets/video/butterfly.mp4" data-start="16.257" data-duration="0.29" data-media-start="4.18" data-track-index="3" muted playsinline></video>
+      <video id="f8" src="assets/video/caterpillar.mp4" data-start="16.547" data-duration="0.145" data-media-start="7.68" data-track-index="3" muted playsinline></video>
+      <video id="f9" src="assets/video/butterfly.mp4" data-start="16.692" data-duration="0.145" data-media-start="4.47" data-track-index="3" muted playsinline></video>
+      <video id="f10" src="assets/video/caterpillar.mp4" data-start="16.837" data-duration="0.145" data-media-start="2.5" data-track-index="3" muted playsinline></video>
 
-      <div id="dither-cover" class="clip" data-start="5.4" data-duration="1.35" data-track-index="5">
+      <div id="vid-feather" class="clip" data-start="6.4" data-duration="10.583" data-track-index="4"></div>
+
+      <div id="dither-cover" class="clip" data-start="6.3" data-duration="1.45" data-track-index="5">
         <div class="dither" id="dither-coarse" style="--h: 0px"></div>
         <div class="dither" id="dither-fine" style="--h: 0px"></div>
       </div>
 
-      <div id="type-screen" class="type-screen clip" data-start="2.6" data-duration="3.4" data-track-index="6">
+      <div id="type-screen" class="type-screen clip" data-start="2.7" data-duration="3.9" data-track-index="6">
         <div class="cmdline" id="cmd-arena"><span class="lead"><i class="cur"></i></span><span class="ch">/<i class="cur"></i></span><span class="ch">a<i class="cur"></i></span><span class="ch">r<i class="cur"></i></span><span class="ch">e<i class="cur"></i></span><span class="ch">n<i class="cur"></i></span><span class="ch">a<i class="cur"></i></span><span class="ch"> <i class="cur"></i></span><span class="ch">q<i class="cur"></i></span><span class="ch">u<i class="cur"></i></span><span class="ch">e<i class="cur"></i></span><span class="ch">u<i class="cur"></i></span><span class="ch">e<i class="cur"></i></span></div>
       </div>
 
-      <div id="white-flash" class="clip" data-start="17.6" data-duration="4.4" data-track-index="7"></div>
+      <div id="white-flash" class="clip" data-start="16.983" data-duration="5.017" data-track-index="7"></div>
 
-      <div id="enter-screen" class="type-screen clip" data-start="18.4" data-duration="3.6" data-track-index="8">
+      <div id="enter-screen" class="type-screen clip" data-start="18.9" data-duration="3.1" data-track-index="8">
         <div class="cmdline" id="cmd-enter"><span class="lead"><i class="cur"></i></span><span class="ch">e<i class="cur"></i></span><span class="ch">n<i class="cur"></i></span><span class="ch">t<i class="cur"></i></span><span class="ch">e<i class="cur"></i></span><span class="ch">r<i class="cur"></i></span><span class="ch">i<i class="cur"></i></span><span class="ch">n<i class="cur"></i></span><span class="ch">g<i class="cur"></i></span><span class="ch">…<i class="cur"></i></span></div>
       </div>
+
+      <!-- soundtrack: MGMT — Electric Feel (Levity Remix), from 11s in, faded out at the end -->
+      <audio id="track" src="assets/audio/electric-feel-levity.mp3" data-start="0" data-duration="22" data-media-start="11" data-track-index="10" data-volume="0.9"></audio>
     </div>
 
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
 
-      // ---- act 1: pulsating theme colors, two breaths, then a fast drain to flat white ----
-      // each blob breathes: 4 half-cycles of 0.55s = 2.2s total, finite + seek-safe
+      // ---- beat grid: 107.7 BPM, extrapolated from the track's locked section and
+      // verified against the two kick onsets (audio 18.67s / 27.98s → video 7.693 / 16.983
+      // with the 11s media offset). All timing below hangs on this grid.
+      const BEAT = 0.5806; // seconds per beat
+      const beat = (k) => 0.145 + k * BEAT; // k-th beat in video time
+
+      // ---- act 1: pulses breathe on the beat (half-cycle = 1 beat), fast drain before typing ----
       [
         { id: "#blob-a", s0: 0.94, s1: 1.06, o0: 0.55, o1: 1.0 },
         { id: "#blob-b", s0: 1.05, s1: 0.93, o0: 0.9, o1: 0.5 },
@@ -237,23 +257,20 @@
         tl.fromTo(b.id, { scale: b.s0, opacity: b.o0 }, {
           scale: b.s1,
           opacity: b.o1,
-          duration: 0.55,
+          duration: BEAT,
           ease: "sine.inOut",
           yoyo: true,
           repeat: 3,
-        }, 0);
+        }, beat(0));
       });
-      tl.to("#pulse", { opacity: 0, duration: 0.35, ease: "power3.in" }, 2.25);
-      tl.set("#pulse", { opacity: 0 }, 2.62);
+      tl.to("#pulse", { opacity: 0, duration: 0.32, ease: "power3.in" }, beat(4) - 0.35);
+      tl.set("#pulse", { opacity: 0 }, beat(4) - 0.02);
 
-      // ---- terminal typing helper: char reveals + hopping block cursor + blink ----
-      // Cursor positioning is pure CSS (each char carries its own cursor block),
-      // so no font-metric measurement is needed anywhere.
-      function typeOn(rootSel, tStart, perChar, blinkUntil, fadeAt) {
+      // ---- terminal typing: chars land on 16th-notes, cursor blinks on half-beats ----
+      function typeOn(rootSel, tStart, perChar, blinkStep, blinkUntil, fadeAt) {
         const chars = gsap.utils.toArray(rootSel + " .ch");
         const curs = gsap.utils.toArray(rootSel + " .cur"); // [lead, ch0, ch1, ...]
-        // lead cursor visible from just before typing until the first char lands
-        tl.set(curs[0], { opacity: 1 }, tStart - 0.28);
+        tl.set(curs[0], { opacity: 1 }, tStart - 2 * blinkStep);
         tl.set(curs[0], { opacity: 0 }, tStart);
         chars.forEach((ch, k) => {
           const t = tStart + k * perChar;
@@ -261,11 +278,10 @@
           tl.set(curs[k + 1], { opacity: 1 }, t);
           if (k < chars.length - 1) tl.set(curs[k + 1], { opacity: 0 }, t + perChar);
         });
-        // blink the final cursor
         const tEnd = tStart + chars.length * perChar;
         const last = curs[curs.length - 1];
         let on = true;
-        for (let t = tEnd + 0.45; t < blinkUntil; t += 0.45) {
+        for (let t = tEnd + blinkStep; t < blinkUntil; t += blinkStep) {
           tl.set(last, { opacity: on ? 0 : 1 }, t);
           on = !on;
         }
@@ -274,15 +290,28 @@
         }
       }
 
-      // ---- act 2: fast-type "/arena queue", hold with blinking cursor, fade as dither begins ----
-      typeOn("#cmd-arena", 2.9, 0.085, 5.3, 5.35);
+      // "/arena queue": starts on beat 5, one char per 16th, ends exactly on beat 8
+      typeOn("#cmd-arena", beat(5), BEAT / 4, BEAT / 2, 6.2, 6.25);
 
-      // ---- dither dissolve with an accelerating speed curve into the caterpillar clip ----
-      tl.to("#dither-fine", { "--h": "5.2px", duration: 1.05, ease: "power2.in" }, 5.45);
-      tl.to("#dither-coarse", { "--h": "10.5px", duration: 1.15, ease: "power2.in" }, 5.55);
+      // ---- dither dissolve accelerates so the footage is fully in ON the kick (beat 13) ----
+      tl.to("#dither-fine", { "--h": "5.2px", duration: beat(13) - 6.35 - 0.12, ease: "power2.in" }, 6.35);
+      tl.to("#dither-coarse", { "--h": "10.5px", duration: beat(13) - 6.45, ease: "power2.in" }, 6.45);
 
-      // ---- act 5: dramatic pause on white, then type "entering…" and hold to end ----
-      typeOn("#cmd-enter", 18.7, 0.085, 21.7, 0);
+      // ---- glow behind the footage breathes on the beat until the white cut ----
+      tl.fromTo("#beat-glow", { opacity: 0.22 }, {
+        opacity: 0.55,
+        duration: BEAT,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: 17,
+      }, beat(11));
+
+      // ---- act 5: white cut lands on the kick at beat 29; "entering…" types from beat 33 ----
+      typeOn("#cmd-enter", beat(33), BEAT / 4, BEAT / 2, 21.9, 0);
+
+      // ---- soundtrack level: quick fade-in, full ride, fade out over the outro ----
+      tl.fromTo("#track", { volume: 0 }, { volume: 0.9, duration: 0.35, ease: "power1.out" }, 0);
+      tl.to("#track", { volume: 0, duration: 2.5, ease: "power1.in" }, 19.4);
 
       window.__timelines["main"] = tl;
     </script>
