@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" data-resolution="square">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <title>Arena — entering</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Geist Mono";
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: block;
+        src: url("assets/fonts/geist-mono-var.woff2") format("woff2");
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1080px;
+        overflow: hidden;
+        background: #fbfcfe;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1080px;
+        overflow: hidden;
+        font-family: "Geist Mono", monospace;
+      }
+
+      #bg {
+        position: absolute;
+        inset: 0;
+        background: #fbfcfe;
+        z-index: 0;
+      }
+
+      /* ---- intro: pulsating theme colors from the clips ---- */
+      #pulse {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        will-change: transform, opacity;
+      }
+      #blob-a {
+        left: 90px;
+        top: 150px;
+        width: 900px;
+        height: 900px;
+        background: radial-gradient(circle, rgba(141, 162, 224, 0.55) 0%, rgba(141, 162, 224, 0) 68%);
+      }
+      #blob-b {
+        left: 430px;
+        top: 380px;
+        width: 700px;
+        height: 700px;
+        background: radial-gradient(circle, rgba(102, 126, 208, 0.4) 0%, rgba(102, 126, 208, 0) 66%);
+      }
+      #blob-c {
+        left: -160px;
+        top: 560px;
+        width: 640px;
+        height: 640px;
+        background: radial-gradient(circle, rgba(173, 189, 235, 0.5) 0%, rgba(173, 189, 235, 0) 70%);
+      }
+
+      /* ---- videos (1080x807, letter-fit on the square canvas) ---- */
+      video {
+        position: absolute;
+        left: 0;
+        top: 136px;
+        width: 1080px;
+        height: 807px;
+        z-index: 2;
+      }
+      #vid-feather {
+        position: absolute;
+        left: 0;
+        top: 136px;
+        width: 1080px;
+        height: 807px;
+        z-index: 3;
+        box-shadow: inset 0 0 70px 42px #fbfcfe;
+      }
+
+      /* ---- halftone dither dissolve (accelerating) ---- */
+      #dither-cover {
+        position: absolute;
+        inset: 0;
+        z-index: 6;
+      }
+      .dither {
+        position: absolute;
+        inset: 0;
+        background: #fbfcfe;
+        -webkit-mask-image: radial-gradient(circle, transparent var(--h), #000 calc(var(--h) + 0.5px));
+        mask-image: radial-gradient(circle, transparent var(--h), #000 calc(var(--h) + 0.5px));
+        -webkit-mask-size: 14px 14px;
+        mask-size: 14px 14px;
+        -webkit-mask-repeat: repeat;
+        mask-repeat: repeat;
+      }
+      #dither-fine {
+        opacity: 0.65;
+        -webkit-mask-size: 7px 7px;
+        mask-size: 7px 7px;
+      }
+
+      /* ---- terminal type-on screens ---- */
+      .type-screen {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 7;
+      }
+      #enter-screen {
+        z-index: 9;
+      }
+      .cmdline {
+        font-family: "Geist Mono", monospace;
+        font-weight: 600;
+        font-size: 84px;
+        letter-spacing: 0;
+        color: #3a4a85;
+        white-space: pre;
+      }
+      .ch {
+        position: relative;
+        display: inline-block;
+        white-space: pre;
+        opacity: 0;
+      }
+      .lead {
+        position: relative;
+        display: inline-block;
+        width: 0;
+      }
+      .cur {
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 0.58em;
+        height: 1.08em;
+        background: #3a4a85;
+        opacity: 0;
+      }
+      .lead .cur {
+        left: 0;
+      }
+
+      /* ---- hard white for the dramatic pause + outro ---- */
+      #white-flash {
+        position: absolute;
+        inset: 0;
+        background: #ffffff;
+        z-index: 8;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="22"
+      data-fps="30"
+      data-width="1080"
+      data-height="1080"
+    >
+      <div id="bg" class="clip" data-start="0" data-duration="22" data-track-index="0"></div>
+
+      <div id="pulse" class="clip" data-start="0" data-duration="3.2" data-track-index="1">
+        <div class="blob" id="blob-a"></div>
+        <div class="blob" id="blob-b"></div>
+        <div class="blob" id="blob-c"></div>
+      </div>
+
+      <!-- act 2: caterpillar plays under the dither reveal -->
+      <video id="vid-cat" src="assets/video/caterpillar.mp4" data-start="5.4" data-duration="7" data-media-start="0" data-track-index="3" muted playsinline></video>
+
+      <!-- act 3: accelerating flash mix between the two clips -->
+      <video id="f1" src="assets/video/butterfly.mp4" data-start="12.4" data-duration="0.9" data-media-start="2" data-track-index="3" muted playsinline></video>
+      <video id="f2" src="assets/video/caterpillar.mp4" data-start="13.3" data-duration="0.8" data-media-start="6.4" data-track-index="3" muted playsinline></video>
+      <video id="f3" src="assets/video/butterfly.mp4" data-start="14.1" data-duration="0.7" data-media-start="3" data-track-index="3" muted playsinline></video>
+      <video id="f4" src="assets/video/caterpillar.mp4" data-start="14.8" data-duration="0.6" data-media-start="7.2" data-track-index="3" muted playsinline></video>
+      <video id="f5" src="assets/video/butterfly.mp4" data-start="15.4" data-duration="0.5" data-media-start="3.8" data-track-index="3" muted playsinline></video>
+      <video id="f6" src="assets/video/caterpillar.mp4" data-start="15.9" data-duration="0.4" data-media-start="2" data-track-index="3" muted playsinline></video>
+      <video id="f7" src="assets/video/butterfly.mp4" data-start="16.3" data-duration="0.35" data-media-start="4.4" data-track-index="3" muted playsinline></video>
+      <video id="f8" src="assets/video/caterpillar.mp4" data-start="16.65" data-duration="0.3" data-media-start="3" data-track-index="3" muted playsinline></video>
+      <video id="f9" src="assets/video/butterfly.mp4" data-start="16.95" data-duration="0.25" data-media-start="5" data-track-index="3" muted playsinline></video>
+      <video id="f10" src="assets/video/caterpillar.mp4" data-start="17.2" data-duration="0.2" data-media-start="4" data-track-index="3" muted playsinline></video>
+      <video id="f11" src="assets/video/butterfly.mp4" data-start="17.4" data-duration="0.2" data-media-start="5.6" data-track-index="3" muted playsinline></video>
+
+      <div id="vid-feather" class="clip" data-start="5.4" data-duration="12.2" data-track-index="4"></div>
+
+      <div id="dither-cover" class="clip" data-start="5.4" data-duration="1.35" data-track-index="5">
+        <div class="dither" id="dither-coarse" style="--h: 0px"></div>
+        <div class="dither" id="dither-fine" style="--h: 0px"></div>
+      </div>
+
+      <div id="type-screen" class="type-screen clip" data-start="2.6" data-duration="3.4" data-track-index="6">
+        <div class="cmdline" id="cmd-arena"><span class="lead"><i class="cur"></i></span><span class="ch">/<i class="cur"></i></span><span class="ch">a<i class="cur"></i></span><span class="ch">r<i class="cur"></i></span><span class="ch">e<i class="cur"></i></span><span class="ch">n<i class="cur"></i></span><span class="ch">a<i class="cur"></i></span><span class="ch"> <i class="cur"></i></span><span class="ch">q<i class="cur"></i></span><span class="ch">u<i class="cur"></i></span><span class="ch">e<i class="cur"></i></span><span class="ch">u<i class="cur"></i></span><span class="ch">e<i class="cur"></i></span></div>
+      </div>
+
+      <div id="white-flash" class="clip" data-start="17.6" data-duration="4.4" data-track-index="7"></div>
+
+      <div id="enter-screen" class="type-screen clip" data-start="18.4" data-duration="3.6" data-track-index="8">
+        <div class="cmdline" id="cmd-enter"><span class="lead"><i class="cur"></i></span><span class="ch">e<i class="cur"></i></span><span class="ch">n<i class="cur"></i></span><span class="ch">t<i class="cur"></i></span><span class="ch">e<i class="cur"></i></span><span class="ch">r<i class="cur"></i></span><span class="ch">i<i class="cur"></i></span><span class="ch">n<i class="cur"></i></span><span class="ch">g<i class="cur"></i></span><span class="ch">…<i class="cur"></i></span></div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // ---- act 1: pulsating theme colors, two breaths, then a fast drain to flat white ----
+      // each blob breathes: 4 half-cycles of 0.55s = 2.2s total, finite + seek-safe
+      [
+        { id: "#blob-a", s0: 0.94, s1: 1.06, o0: 0.55, o1: 1.0 },
+        { id: "#blob-b", s0: 1.05, s1: 0.93, o0: 0.9, o1: 0.5 },
+        { id: "#blob-c", s0: 0.9, s1: 1.08, o0: 0.5, o1: 0.95 },
+      ].forEach((b) => {
+        tl.fromTo(b.id, { scale: b.s0, opacity: b.o0 }, {
+          scale: b.s1,
+          opacity: b.o1,
+          duration: 0.55,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: 3,
+        }, 0);
+      });
+      tl.to("#pulse", { opacity: 0, duration: 0.35, ease: "power3.in" }, 2.25);
+      tl.set("#pulse", { opacity: 0 }, 2.62);
+
+      // ---- terminal typing helper: char reveals + hopping block cursor + blink ----
+      // Cursor positioning is pure CSS (each char carries its own cursor block),
+      // so no font-metric measurement is needed anywhere.
+      function typeOn(rootSel, tStart, perChar, blinkUntil, fadeAt) {
+        const chars = gsap.utils.toArray(rootSel + " .ch");
+        const curs = gsap.utils.toArray(rootSel + " .cur"); // [lead, ch0, ch1, ...]
+        // lead cursor visible from just before typing until the first char lands
+        tl.set(curs[0], { opacity: 1 }, tStart - 0.28);
+        tl.set(curs[0], { opacity: 0 }, tStart);
+        chars.forEach((ch, k) => {
+          const t = tStart + k * perChar;
+          tl.set(ch, { opacity: 1 }, t);
+          tl.set(curs[k + 1], { opacity: 1 }, t);
+          if (k < chars.length - 1) tl.set(curs[k + 1], { opacity: 0 }, t + perChar);
+        });
+        // blink the final cursor
+        const tEnd = tStart + chars.length * perChar;
+        const last = curs[curs.length - 1];
+        let on = true;
+        for (let t = tEnd + 0.45; t < blinkUntil; t += 0.45) {
+          tl.set(last, { opacity: on ? 0 : 1 }, t);
+          on = !on;
+        }
+        if (fadeAt) {
+          tl.to(rootSel, { opacity: 0, duration: 0.25, ease: "power1.in" }, fadeAt);
+        }
+      }
+
+      // ---- act 2: fast-type "/arena queue", hold with blinking cursor, fade as dither begins ----
+      typeOn("#cmd-arena", 2.9, 0.085, 5.3, 5.35);
+
+      // ---- dither dissolve with an accelerating speed curve into the caterpillar clip ----
+      tl.to("#dither-fine", { "--h": "5.2px", duration: 1.05, ease: "power2.in" }, 5.45);
+      tl.to("#dither-coarse", { "--h": "10.5px", duration: 1.15, ease: "power2.in" }, 5.55);
+
+      // ---- act 5: dramatic pause on white, then type "entering…" and hold to end ----
+      typeOn("#cmd-enter", 18.7, 0.085, 21.7, 0);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
